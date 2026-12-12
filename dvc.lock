@@ -32,17 +32,17 @@ stages:
     outs:
     - path: data/raw
       hash: md5
-      md5: 6dc13aca6832724ae0b7a5aeddfcc62d.dir
-      size: 36408048
-      nfiles: 174
+      md5: ceee37c4e1260b91bc55ecc6b32afb53.dir
+      size: 36421354
+      nfiles: 175
   preprocess:
     cmd: uv run python main.py preprocess
     deps:
     - path: data/raw
       hash: md5
-      md5: 6dc13aca6832724ae0b7a5aeddfcc62d.dir
-      size: 36408048
-      nfiles: 174
+      md5: ceee37c4e1260b91bc55ecc6b32afb53.dir
+      size: 36421354
+      nfiles: 175
     - path: main.py
       hash: md5
       md5: cba5953349ab3ff01b7d0585dfc8532e
@@ -64,17 +64,17 @@ stages:
     outs:
     - path: data/processed
       hash: md5
-      md5: c2f2cd3a28ac85066db2cf908efd7120.dir
-      size: 57088438
-      nfiles: 175
+      md5: ea35191fbf0a3b4b604555dc4fc502f6.dir
+      size: 57110026
+      nfiles: 176
   validate:
     cmd: uv run python gx/run_checkpoint.py
     deps:
     - path: data/processed
       hash: md5
-      md5: c2f2cd3a28ac85066db2cf908efd7120.dir
-      size: 57088438
-      nfiles: 175
+      md5: ea35191fbf0a3b4b604555dc4fc502f6.dir
+      size: 57110026
+      nfiles: 176
     - path: gx/run_checkpoint.py
       hash: md5
       md5: a297ed2664d59465c91106086e0cfcbb
@@ -101,9 +101,9 @@ stages:
     outs:
     - path: gx/uncommitted
       hash: md5
-      md5: d551a9d6046648dfe059b77eeb30c007.dir
-      size: 20114810
-      nfiles: 344
+      md5: 9a6f84866d8cfe7ba08604a3c84b71d6.dir
+      size: 20215303
+      nfiles: 346
     - path: reports/validation/opensky_validation.json
       hash: md5
       md5: 205b32198ee9d9900ca862ac3faf566a
@@ -113,9 +113,9 @@ stages:
     deps:
     - path: data/processed
       hash: md5
-      md5: c2f2cd3a28ac85066db2cf908efd7120.dir
-      size: 57088438
-      nfiles: 175
+      md5: ea35191fbf0a3b4b604555dc4fc502f6.dir
+      size: 57110026
+      nfiles: 176
     - path: params.yaml
       hash: md5
       md5: 519478e154538b9a3b268a5de54f38cb
@@ -149,32 +149,32 @@ stages:
     outs:
     - path: data/reference
       hash: md5
-      md5: fe18a9f5b51addc0615502847682d4d3.dir
-      size: 8134
+      md5: 35ba85202ff0956811eee04364c42d9c.dir
+      size: 10863
       nfiles: 1
     - path: reports/evidently
       hash: md5
-      md5: d3c87451a7e6e7b30c66a8dddb1cfe88.dir
-      size: 4157949
+      md5: f08e93563eda8b46a831e8e64a8c8894.dir
+      size: 4165146
       nfiles: 2
   train:
     cmd: uv run python main.py train
     deps:
     - path: data/processed
       hash: md5
-      md5: c2f2cd3a28ac85066db2cf908efd7120.dir
-      size: 57088438
-      nfiles: 175
+      md5: ea35191fbf0a3b4b604555dc4fc502f6.dir
+      size: 57110026
+      nfiles: 176
     - path: data/reference
       hash: md5
-      md5: fe18a9f5b51addc0615502847682d4d3.dir
-      size: 8134
+      md5: 35ba85202ff0956811eee04364c42d9c.dir
+      size: 10863
       nfiles: 1
     - path: gx/uncommitted
       hash: md5
-      md5: d551a9d6046648dfe059b77eeb30c007.dir
-      size: 20114810
-      nfiles: 344
+      md5: 9a6f84866d8cfe7ba08604a3c84b71d6.dir
+      size: 20215303
+      nfiles: 346
     - path: main.py
       hash: md5
       md5: cba5953349ab3ff01b7d0585dfc8532e
@@ -185,7 +185,7 @@ stages:
       size: 3630
     - path: reports/evidently/opensky_data_drift_summary.json
       hash: md5
-      md5: 9c8f87529123e9a32e36115e57887bcd
+      md5: 91ede83188280a817bd566e655a49dcb
       size: 1559
     - path: reports/validation/opensky_validation.json
       hash: md5
@@ -282,42 +282,42 @@ stages:
     outs:
     - path: models/opensky
       hash: md5
-      md5: e83d528d80880db88e09e6c2c847dfc2.dir
-      size: 1255929
+      md5: 59216ca360ccb2c6c5d325c7cf887933.dir
+      size: 1255955
       nfiles: 9
     - path: reports/model_compression/opensky_compression.json
       hash: md5
-      md5: 7cea98dfff7fade640f559238c231141
-      size: 8021
+      md5: a0768025fb815170961e976f099e487c
+      size: 8020
     - path: reports/model_explainability/opensky_explainability.json
       hash: md5
-      md5: 038972eb7247e1003e04dd3bc6de5d3f
+      md5: be64e1c570a34bfe2d58af6f7180b19e
       size: 14527
     - path: reports/model_training/opensky_metrics.json
       hash: md5
-      md5: 519f7e36d7b8b6b93b208365d8f4beca
+      md5: d14dd383892fb98c24400835c1acda49
       size: 5001
   monitor:
     cmd: uv run python main.py monitor
     deps:
     - path: data/predictions
       hash: md5
-      md5: 21424f798fac4c85d4bca9aa83bd414e.dir
-      size: 64679
+      md5: 31f0e2d90213010ae919952efd06c4a5.dir
+      size: 86727
       nfiles: 1
     - path: data/processed
       hash: md5
-      md5: c2f2cd3a28ac85066db2cf908efd7120.dir
-      size: 57088438
-      nfiles: 175
+      md5: ea35191fbf0a3b4b604555dc4fc502f6.dir
+      size: 57110026
+      nfiles: 176
     - path: main.py
       hash: md5
       md5: cba5953349ab3ff01b7d0585dfc8532e
       size: 4315
     - path: models/opensky
       hash: md5
-      md5: e83d528d80880db88e09e6c2c847dfc2.dir
-      size: 1255929
+      md5: 59216ca360ccb2c6c5d325c7cf887933.dir
+      size: 1255955
       nfiles: 9
     - path: params.yaml
       hash: md5
@@ -325,15 +325,15 @@ stages:
       size: 3630
     - path: reports/model_compression/opensky_compression.json
       hash: md5
-      md5: 7cea98dfff7fade640f559238c231141
-      size: 8021
+      md5: a0768025fb815170961e976f099e487c
+      size: 8020
     - path: reports/model_explainability/opensky_explainability.json
       hash: md5
-      md5: 038972eb7247e1003e04dd3bc6de5d3f
+      md5: be64e1c570a34bfe2d58af6f7180b19e
       size: 14527
     - path: reports/model_training/opensky_metrics.json
       hash: md5
-      md5: 519f7e36d7b8b6b93b208365d8f4beca
+      md5: d14dd383892fb98c24400835c1acda49
       size: 5001
     - path: src/monitoring/monitor_models.py
       hash: md5
@@ -358,28 +358,28 @@ stages:
     outs:
     - path: reports/deployment/model_deployment_patterns.json
       hash: md5
-      md5: 9f3055e6adfa6079f34a7d27507cc21c
+      md5: c8934b66550c807acd6ecfc3103203f4
       size: 2718
     - path: reports/model_monitoring/production_model_monitoring.json
       hash: md5
-      md5: 55cd4a210b3f4eb28ff4436adcf48477
+      md5: aa728be520c4cf05e32f9d51ea3d920a
       size: 32587
   batch_predict:
     cmd: uv run python main.py predict-batch
     deps:
     - path: data/processed
       hash: md5
-      md5: c2f2cd3a28ac85066db2cf908efd7120.dir
-      size: 57088438
-      nfiles: 175
+      md5: ea35191fbf0a3b4b604555dc4fc502f6.dir
+      size: 57110026
+      nfiles: 176
     - path: main.py
       hash: md5
       md5: cba5953349ab3ff01b7d0585dfc8532e
       size: 4315
     - path: models/opensky
       hash: md5
-      md5: e83d528d80880db88e09e6c2c847dfc2.dir
-      size: 1255929
+      md5: 59216ca360ccb2c6c5d325c7cf887933.dir
+      size: 1255955
       nfiles: 9
     - path: params.yaml
       hash: md5
@@ -405,6 +405,6 @@ stages:
     outs:
     - path: data/predictions
       hash: md5
-      md5: 21424f798fac4c85d4bca9aa83bd414e.dir
-      size: 64679
+      md5: 31f0e2d90213010ae919952efd06c4a5.dir
+      size: 86727
       nfiles: 1
